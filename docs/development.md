@@ -1,6 +1,6 @@
 # Development
 
-Use [mise](https://mise.jdx.dev/) to install the locked tools, including Go **1.27.3**.
+Use [mise](https://mise.jdx.dev/) to install the locked tools, including Go **1.27.4**.
 Run these commands from the repository root:
 
 ```shell

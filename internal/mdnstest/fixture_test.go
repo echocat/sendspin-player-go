@@ -1,10 +1,37 @@
 package mdnstest
 
 import (
+	"go/version"
 	"os"
 	"path/filepath"
+	"regexp"
 	"testing"
+
+	"golang.org/x/mod/modfile"
 )
+
+func TestContainerGoVersionMeetsModuleRequirement(t *testing.T) {
+	data, err := os.ReadFile(filepath.Join("..", "..", "go.mod"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	module, err := modfile.Parse("go.mod", data, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if module.Go == nil {
+		t.Fatal("module has no Go version requirement")
+	}
+	match := regexp.MustCompile(`(?m)^FROM docker\.io/library/golang:(\d+\.\d+\.\d+)-`).FindSubmatch(containerfile)
+	if len(match) != 2 {
+		t.Fatal("Containerfile has no versioned Go build image")
+	}
+	containerGo := "go" + string(match[1])
+	moduleGo := "go" + module.Go.Version
+	if version.Compare(containerGo, moduleGo) < 0 {
+		t.Fatalf("container uses %s, but module requires %s or newer", containerGo, moduleGo)
+	}
+}
 
 func TestBuildContextContainsOnlyRequiredSources(t *testing.T) {
 	root := t.TempDir()
