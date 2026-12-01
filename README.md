@@ -8,7 +8,7 @@ synchronized playback, discovery, and optional audio capture.
 
 ## Install
 
-Go **1.27.3+** is required.
+Go **1.27.4+** is required.
 
 ```shell
 go get github.com/echocat/sendspin-player-go
