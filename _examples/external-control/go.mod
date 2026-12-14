@@ -16,7 +16,7 @@ require (
 	github.com/miekg/dns v1.1.74 // indirect
 	github.com/thesyncim/gopus v0.2.11 // indirect
 	golang.org/x/crypto v0.61.0 // indirect
-	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sys v0.51.0 // indirect
 )
 
