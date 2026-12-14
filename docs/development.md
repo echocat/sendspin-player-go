@@ -1,12 +1,15 @@
 # Development
 
-Use [mise](https://mise.jdx.dev/) to install the locked tools, including Go **1.27.4**.
+Use [mise](https://mise.jdx.dev/) to install the locked development and CI tools.
 Run these commands from the repository root:
 
 ```shell
 mise trust
 mise install
 ```
+
+The default and `ci-stable` mise profiles track stable Go via their lockfiles.
+The `ci-minimum` profile still tests Go **1.27.4**, the module's minimum.
 
 The SDK, audio backends and internal Go tools share the root module.
 Each [example](../_examples/README.md) has its own module and a local replacement
@@ -35,11 +38,26 @@ Finally, run `go list -m all` with workspace mode enabled to refresh the committ
 | `mise test:e2e` | Run Go integration tests with external services |
 | `mise test:fuzz` | Run bounded fuzz campaigns |
 | `mise build:examples` | Build examples under `var/bin/examples` |
+| `mise run --skip-tools tools:update` | Refresh the mise tool lockfiles without installing tools |
 | `mise example:ls` | List runnable examples |
 | `mise example player --help` | Show player options without opening audio |
 | `mise check:full` | Run lint, ordinary/E2E tests, fuzzing and vulnerability checks |
 
 List all tasks with `mise tasks`. CI runs the same tasks through mise.
+
+## Tool updates
+
+The [mise update workflow](../.github/workflows/update-mise-dependencies.yml)
+runs weekly on `main` and can also be started manually from `main`. It opens
+a pull request when one of the three mise lockfiles changes. It never updates
+`go.mod`, `go.work` or Go module dependencies; those are managed separately.
+
+To enable pull request creation, install a GitHub App on this repository with
+write access to contents and pull requests. In the `mise-dependency-updates`
+environment, restrict deployment branches to `main` and configure the App client
+ID as the `MISE_UPDATE_APP_CLIENT_ID` variable and its private key as the
+`MISE_UPDATE_APP_PRIVATE_KEY` secret. The App token lets the update PR trigger
+normal CI, unlike the default Actions token.
 
 ## Tests and dependencies
 
